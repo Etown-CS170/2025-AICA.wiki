@@ -1,1 +1,55 @@
-Welcome to the 2025-AICA wiki!
+# Project Wiki: AICA – AI Communication Assistant
+
+## Project Description
+AICA is a generative AI chatbot designed to assist students, club leaders, and young professionals in writing, editing, and refining emails. It focuses on context-aware phrasing, tone adjustment, and structural suggestions to create clear, professional, and audience-appropriate emails.  
+
+**Target Users:**  
+- Students emailing professors, advisors, or classmates  
+- Club leaders communicating with members, faculty, or external organizations  
+- Students contacting coaches, athletic trainers, or healthcare professionals  
+- Young professionals reaching out for internships, networking, or outreach  
+
+**Motivation:**  
+While tools like Grammarly focus on grammar, AICA focuses on context, audience, tone, and style. It helps users efficiently craft emails that are professional, clear, and appropriate for each situation.  
+
+---
+
+## Required Features & Planned Tech Solutions
+
+| Feature | Description | Planned Tech Solution | Alternative Options | Notes |
+|---------|-------------|--------------------|-------------------|-------|
+| **Context-aware email composition** | Generates email content based on type and recipient | **LangChain + OpenAI API** | GPT-4 API directly; Hugging Face Transformers | LangChain allows chaining prompts for context management |
+| **Tone adjustment** | Adjusts tone: professional, friendly, persuasive, formal | OpenAI API + custom prompt templates | Cohere API; AI21 Studio | Prompt engineering critical to achieve nuanced tone |
+| **Templates for recurring emails** | Pre-built templates for common scenarios (thank you, event invites, outreach) | Database (SQLite/PostgreSQL) + front-end dropdown | Firebase Realtime DB; Airtable API | Can allow users to save custom templates for reuse |
+| **Clarity and concision improvements** | Suggests edits for readability and brevity | OpenAI API + text summarization module | Grammarly API; GPT-4 API with custom instructions | Could provide inline edits vs full rewrite options |
+| **Chat-like UI** | User interacts with AI like a messaging app | **React (Web) + Node.js/Express (Backend)** | Next.js; Vue.js | Enables easy integration with tone and audience controls |
+| **Tone quick buttons** | Buttons for fast tone selection | React + UI library (e.g., Material UI / Tailwind) | Svelte; Bootstrap | Could allow multi-selection or custom tones |
+| **Audience type dropdown** | Allows selection of recipient type (Professor, Student, Coach, External) | React + dropdown component + backend mapping | Angular; Vanilla JS | Backend stores recipient-specific context rules |
+| **User authentication (optional)** | Users can save drafts/templates | Firebase Auth; Auth0 | Supabase Auth; AWS Cognito | Needed if storing personalized templates or usage history |
+| **Export / Send Email (optional)** | Option to copy draft or integrate with email client | SMTP integration; Gmail API | Microsoft Graph API | Could be phase 2 feature; important for real use |
+
+---
+
+## Design Notes
+- Chat-like interface: User types → AI generates suggestions → User reviews → Optionally refine  
+- Tone buttons allow instant adjustment  
+- Audience type dropdown guides context-aware suggestions  
+- Templates simplify repetitive tasks  
+- Modular design allows easy swapping of AI models or UI components  
+
+---
+
+## Next Steps / To Do
+- Finalize AI model selection and prompt templates  
+- Build initial React UI with chat interface  
+- Implement database for storing templates and saved drafts  
+- Integrate tone adjustment and audience type features  
+- Test with sample users (students, club leaders, young professionals)  
+
+---
+
+## Ideas for Expansion
+- Add analytics dashboard showing email improvement stats  
+- Allow multi-recipient context management  
+- Integrate with Outlook or Gmail for one-click sending  
+- Gamify email improvement with scoring (clarity, tone, conciseness)  
