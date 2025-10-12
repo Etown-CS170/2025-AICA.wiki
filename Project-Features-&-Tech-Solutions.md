@@ -50,25 +50,23 @@ While tools like Grammarly focus on grammar, AICA focuses on context, audience, 
 
 ---
 
-## Design Notes
+## Design Notes & Next Steps
+
+### Design Notes
 - Chat-like interface: User types → AI generates suggestions → User reviews → Optionally refine  
 - Tone buttons allow instant adjustment  
 - Audience type dropdown guides context-aware suggestions  
 - Templates simplify repetitive tasks  
 - Modular design allows easy swapping of AI models or UI components  
 
----
-
-## Next Steps / To Do
+### Next Steps / To Do
 - Finalize AI model selection and prompt templates  
-- Build initial React UI with chat interface  
-- Implement database for storing templates and saved drafts  
+- Build initial **Angular (TypeScript) + Tailwind** UI with chat interface  
+- Implement **Node.js backend** for storing templates, saved drafts, and handling OpenAI API via LangChain  
 - Integrate tone adjustment and audience type features  
 - Test with sample users (students, club leaders, young professionals)  
 
----
-
-## Ideas for Expansion
+### Ideas for Expansion
 - Add analytics dashboard showing email improvement stats  
 - Allow multi-recipient context management  
 - Integrate with Outlook or Gmail for one-click sending  
