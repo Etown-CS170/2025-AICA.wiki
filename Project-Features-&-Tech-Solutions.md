@@ -30,7 +30,7 @@ While tools like Grammarly focus on grammar, AICA focuses on context, audience, 
 
 ---
 
-# Tech Stack Overview
+## Tech Stack Overview
 
 | **Layer / Component**          | **Technology**     | **Purpose / Role**                                                                 |
 |--------------------------------|------------------|----------------------------------------------------------------------------------|
