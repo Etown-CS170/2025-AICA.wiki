@@ -30,6 +30,26 @@ While tools like Grammarly focus on grammar, AICA focuses on context, audience, 
 
 ---
 
+# Tech Stack Overview
+
+| **Layer / Component**          | **Technology**     | **Purpose / Role**                                                                 |
+|--------------------------------|------------------|----------------------------------------------------------------------------------|
+| **Frontend Framework**         | Angular           | Build dynamic, single-page web applications with component-based architecture.   |
+| **Frontend Language**          | TypeScript        | Strongly typed superset of JavaScript used in Angular for safer, scalable code. |
+| **Styling / UI**               | Tailwind CSS      | Utility-first CSS framework to quickly style UI components.                     |
+| **Backend / Server**           | Node.js           | JavaScript runtime for building server-side APIs and handling HTTP requests.    |
+| **API Integration Layer**      | OpenAI + LangChain| Manage AI model calls and orchestrate API workflows in your app.                |
+
+## Flow / Interaction
+
+1. **Angular (TypeScript)** → handles user interactions and frontend UI.  
+2. **Tailwind CSS** → styles Angular components efficiently.  
+3. **Node.js** → exposes API endpoints that Angular can call.  
+4. **OpenAI via LangChain** → Node.js backend calls AI APIs, manages prompts and responses.  
+5. **Data / Response** → Returned from LangChain/OpenAI back through Node.js to Angular frontend.
+
+---
+
 ## Design Notes
 - Chat-like interface: User types → AI generates suggestions → User reviews → Optionally refine  
 - Tone buttons allow instant adjustment  
