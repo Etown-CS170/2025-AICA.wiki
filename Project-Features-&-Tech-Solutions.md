@@ -18,15 +18,15 @@ While tools like Grammarly focus on grammar, AICA focuses on context, audience, 
 
 | Feature | Description | Planned Tech Solution | Alternative Options | Notes |
 |---------|-------------|--------------------|-------------------|-------|
-| **Context-aware email composition** | Generates email content based on type and recipient | **LangChain + OpenAI API** | GPT-4 API directly; Hugging Face Transformers | LangChain allows chaining prompts for context management |
-| **Tone adjustment** | Adjusts tone: professional, friendly, persuasive, formal | OpenAI API + custom prompt templates | Cohere API; AI21 Studio | Prompt engineering critical to achieve nuanced tone |
-| **Templates for recurring emails** | Pre-built templates for common scenarios (thank you, event invites, outreach) | Database (SQLite/PostgreSQL) + front-end dropdown | Firebase Realtime DB; Airtable API | Can allow users to save custom templates for reuse |
-| **Clarity and concision improvements** | Suggests edits for readability and brevity | OpenAI API + text summarization module | Grammarly API; GPT-4 API with custom instructions | Could provide inline edits vs full rewrite options |
-| **Chat-like UI** | User interacts with AI like a messaging app | **React (Web) + Node.js/Express (Backend)** | Next.js; Vue.js | Enables easy integration with tone and audience controls |
-| **Tone quick buttons** | Buttons for fast tone selection | React + UI library (e.g., Material UI / Tailwind) | Svelte; Bootstrap | Could allow multi-selection or custom tones |
-| **Audience type dropdown** | Allows selection of recipient type (Professor, Student, Coach, External) | React + dropdown component + backend mapping | Angular; Vanilla JS | Backend stores recipient-specific context rules |
-| **User authentication (optional)** | Users can save drafts/templates | Firebase Auth; Auth0 | Supabase Auth; AWS Cognito | Needed if storing personalized templates or usage history |
-| **Export / Send Email (optional)** | Option to copy draft or integrate with email client | SMTP integration; Gmail API | Microsoft Graph API | Could be phase 2 feature; important for real use |
+| **Context-aware email composition** | Generates email content based on type and recipient | **LangChain + OpenAI API (via Node.js backend)** | GPT-4 API directly; Hugging Face Transformers | LangChain allows chaining prompts for context management |
+| **Tone adjustment** | Adjusts tone: professional, friendly, persuasive, formal | **OpenAI API + custom prompt templates via Node.js** | Cohere API; AI21 Studio | Prompt engineering critical to achieve nuanced tone |
+| **Templates for recurring emails** | Pre-built templates for common scenarios (thank you, event invites, outreach) | **Database (PostgreSQL) + Angular frontend dropdown** | SQLite; Firebase Realtime DB; Airtable API | Can allow users to save custom templates for reuse |
+| **Clarity and concision improvements** | Suggests edits for readability and brevity | **OpenAI API + text summarization module via Node.js** | Grammarly API; GPT-4 API with custom instructions | Could provide inline edits vs full rewrite options |
+| **Chat-like UI** | User interacts with AI like a messaging app | **Angular (TypeScript) + Node.js backend + Tailwind UI** | React; Express; Next.js; Vue.js | Enables easy integration with tone and audience controls |
+| **Tone quick buttons** | Buttons for fast tone selection | **Angular + Tailwind CSS** | React; Svelte; Bootstrap | Could allow multi-selection or custom tones |
+| **Audience type dropdown** | Allows selection of recipient type (Professor, Student, Coach, External) | **Angular + dropdown component + Node.js backend mapping** | React; Vanilla JS | Backend stores recipient-specific context rules |
+| **User authentication (optional)** | Users can save drafts/templates | **Firebase Auth; Auth0** | Supabase Auth; AWS Cognito | Needed if storing personalized templates or usage history |
+| **Export / Send Email (optional)** | Option to copy draft or integrate with email client | **SMTP integration; Gmail API via Node.js** | Microsoft Graph API | Could be phase 2 feature; important for real use |
 
 ---
 
