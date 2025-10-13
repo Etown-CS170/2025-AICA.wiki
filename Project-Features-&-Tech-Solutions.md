@@ -57,17 +57,4 @@ While tools like Grammarly focus on grammar, AICA focuses on context, audience, 
 - Tone buttons allow instant adjustment  
 - Audience type dropdown guides context-aware suggestions  
 - Templates simplify repetitive tasks  
-- Modular design allows easy swapping of AI models or UI components  
-
-### Next Steps / To Do
-- Finalize AI model selection and prompt templates  
-- Build initial **Angular (TypeScript) + Tailwind** UI with chat interface  
-- Implement **Node.js backend** for storing templates, saved drafts, and handling OpenAI API via LangChain  
-- Integrate tone adjustment and audience type features  
-- Test with sample users (students, club leaders, young professionals)  
-
-### Ideas for Expansion
-- Add analytics dashboard showing email improvement stats  
-- Allow multi-recipient context management  
-- Integrate with Outlook or Gmail for one-click sending  
-- Gamify email improvement with scoring (clarity, tone, conciseness)  
+- Modular design allows easy swapping of AI models or UI components
