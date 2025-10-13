@@ -50,9 +50,7 @@ While tools like Grammarly focus on grammar, AICA focuses on context, audience, 
 
 ---
 
-## Design Notes & Next Steps
-
-### Design Notes
+## Design Notes
 - Chat-like interface: User types → AI generates suggestions → User reviews → Optionally refine  
 - Tone buttons allow instant adjustment  
 - Audience type dropdown guides context-aware suggestions  
