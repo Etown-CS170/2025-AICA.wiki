@@ -39,7 +39,7 @@ While tools like Grammarly focus on grammar, AICA focuses on context, audience, 
 | **Styling / UI**           | Tailwind CSS       | Utility-first framework for fast and consistent styling                       |
 | **Backend / Server**       | Node.js            | Runtime for server-side APIs and handling HTTP requests                       |
 | **AI / API Layer**         | OpenAI + LangChain | Orchestrates AI model calls, manages prompts, and handles responses           |
-| **Database / Storage**     | PostgreSQL         | Stores templates, drafts, and user-specific data                               |
+| **Database / Storage (optional)**     | PostgreSQL         | Stores templates, drafts, and user-specific data                               |
 | **Authentication (optional)** | Firebase Auth / Auth0 | Secure user login and personalized template management                     |
 
 ---
