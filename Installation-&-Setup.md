@@ -191,7 +191,11 @@ aica/
 
 ---
 
+---
+
 ## Troubleshooting
+
+### Common Issues
 
 - **Backend not starting**: Ensure all environment variables in `.env` are set correctly
 - **Authentication issues**: Verify your Auth0 domain, client ID, and audience are correct
@@ -200,6 +204,43 @@ aica/
 - **Port conflicts**: 
   - If port 3000 is in use, change `PORT` in backend `.env`
   - If port 4200 is in use, Angular will prompt you to use a different port
+- **TypeScript compilation errors**: Run `npm run build` in the backend to check for type errors
+- **Module not found errors**: Delete `node_modules` and run `npm install` again in the affected directory
+
+---
+
+## 📝 Development Guidelines
+
+### Backend Development
+- Add new routes in `/backend/src/routes`
+- Create controllers in `/backend/src/controllers`
+- Implement business logic in `/backend/src/services`
+- Configure integrations in `/backend/src/config`
+
+### Frontend Development
+- Create components in `/frontend/src/app`
+- Define models in `/frontend/src/app/models`
+- Add services in `/frontend/src/app/services`
+- Update environment configs in `/frontend/src/environments`
+
+### Best Practices
+- **Type Safety**: Always define TypeScript interfaces for data models
+- **Environment Variables**: Never commit `.env` files - use `.env.example` for documentation
+- **Code Style**: Follow `.editorconfig` rules for consistent formatting
+- **Git Workflow**: Keep `.gitignore` updated to exclude sensitive files and build artifacts
+
+---
+
+## 🔒 Security Notes
+
+**CRITICAL**: Protect sensitive credentials and API keys
+
+- **Backend `.env` file** contains sensitive credentials (OpenAI API key, Auth0 secrets) - **NEVER commit to version control**
+- **Frontend environment files** may contain API endpoints - ensure production values are secure
+- **API Keys**: All service API keys (OpenAI, Auth0) must be stored in environment variables only
+- **Input Validation**: Email processing should validate and sanitize all user inputs
+- **JWT Tokens**: Handled securely via Auth0 - tokens are stored in browser localStorage
+- **CORS Configuration**: Only allow trusted origins in production
 
 ---
 
@@ -215,12 +256,26 @@ aica/
 - `ng build` - Build for production
 - `ng test` - Run unit tests
 
+### Root (Monorepo)
+- `npm run dev` - Start both backend and frontend concurrently
+- `npm run dev:backend` - Start only the backend server
+- `npm run dev:frontend` - Start only the frontend server
+- `npm run install:all` - Install dependencies for root, backend, and frontend
+
 ---
 
 ## Need Help?
 
 If you encounter any issues not covered in this guide, please:
-1. Check the console logs in both backend and frontend terminals
-2. Verify all environment variables are correctly set
+
+1. Check the console logs in both backend and frontend terminals for specific error messages
+2. Verify all environment variables are correctly set and match the required format
 3. Ensure you're using compatible Node.js version (v18+)
-4. Open an issue on the GitHub repository with detailed error messages
+4. Try clearing `node_modules` and reinstalling: `npm run install:all`
+5. Check that both servers are running on the correct ports (backend: 3000, frontend: 4200)
+6. Open an issue on the [GitHub repository](https://github.com/Etown-CS170/2025-AICA/issues) with:
+   - Detailed error messages
+   - Steps to reproduce the issue
+   - Your environment (OS, Node version, npm version)
+
+---
