@@ -179,35 +179,6 @@ package.json | Backend dependencies, scripts, and project metadata
 <li><strong>Environment Management</strong>: Separate configurations for different deployment environments</li>
 </ul>
 <hr>
-<h2>🚀 Getting Started</h2>
-<h3>Backend Setup</h3>
-<pre><code class="language-bash">cd backend
-npm install
-# Configure .env file with required environment variables
-npm run dev
-</code></pre>
-<h3>Frontend Setup</h3>
-<pre><code class="language-bash">cd frontend
-npm install
-npm start
-</code></pre>
-<hr>
-<h2>📦 Technology Stack</h2>
-<h3>Backend</h3>
-<ul>
-<li><strong>Runtime</strong>: Node.js</li>
-<li><strong>Language</strong>: TypeScript</li>
-<li><strong>AI/ML</strong>: LangChain</li>
-<li><strong>API</strong>: RESTful architecture</li>
-</ul>
-<h3>Frontend</h3>
-<ul>
-<li><strong>Framework</strong>: Angular</li>
-<li><strong>Language</strong>: TypeScript</li>
-<li><strong>Styling</strong>: Tailwind CSS</li>
-<li><strong>Build Tool</strong>: Angular CLI</li>
-</ul>
-<hr>
 <h2>📝 Development Guidelines</h2>
 <ol>
 <li><strong>Backend Development</strong>: Add new routes in <code>/routes</code>, controllers in <code>/controllers</code>, and business logic in <code>/services</code></li>
