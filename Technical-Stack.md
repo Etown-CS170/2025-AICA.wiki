@@ -9,3 +9,5 @@
 - ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) – Primary language  
 - ![LangChain](https://img.shields.io/badge/LangChain-000000?style=for-the-badge) – AI/ML framework  
 - ![REST API](https://img.shields.io/badge/REST_API-009688?style=for-the-badge) – RESTful architecture
+- ![Auth0](https://img.shields.io/badge/Auth0-EB5424?style=for-the-badge&logo=auth0&logoColor=white) – Authentication and authorization
+- ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white) – GPT-4 for email generation
