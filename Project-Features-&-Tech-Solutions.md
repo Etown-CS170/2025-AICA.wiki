@@ -14,37 +14,6 @@
 
 ---
 
-## Tech Stack Overview
-
-| Layer / Component          | Technology           | Purpose / Role                                                                 |
-|----------------------------|--------------------|-------------------------------------------------------------------------------|
-| **Frontend Framework**     | Angular 20         | Build dynamic single-page applications with a component-based architecture    |
-| **Frontend Language**      | TypeScript         | Strongly typed superset of JavaScript for safer, maintainable frontend code   |
-| **Styling / UI**           | Tailwind CSS       | Utility-first framework for fast and consistent styling                       |
-| **Backend / Server**       | Node.js            | Runtime for server-side APIs and handling HTTP requests                       |
-| **AI / API Layer**         | OpenAI + LangChain | Orchestrates AI model calls, manages prompts, and handles responses           |
-| **Database / Storage (optional)**     | PostgreSQL         | Stores templates, drafts, and user-specific data                               |
-| **Authentication (optional)** | Firebase Auth / Auth0 | Secure user login and personalized template management                     |
-
----
-
-## Flow / Interaction
-
-1. **Angular (TypeScript)** → Handles user interactions, UI components, and sends API requests.  
-2. **Tailwind CSS** → Styles Angular components efficiently and consistently.  
-3. **Node.js backend** → Exposes API endpoints for frontend requests, manages routing and business logic.  
-4. **OpenAI via LangChain** → Node.js calls AI APIs, manages prompts, context, and responses.  
-5. **Database / Storage** → Optional user data, templates, and drafts are stored for retrieval.  
-6. **Response Flow** → AI-generated content is returned from Node.js backend to Angular frontend for display and further edits.
-
----
-
-## Design Notes
-- Chat-like interface: User types → AI generates suggestions → User reviews → Optionally refine  
-- Tone buttons allow instant adjustment  
-- Audience type dropdown guides context-aware suggestions  
-- Templates simplify repetitive tasks  
-- Modular design allows easy swapping of AI models or UI components
 
 <h2>📝 Development Guidelines</h2>
 <ol>
