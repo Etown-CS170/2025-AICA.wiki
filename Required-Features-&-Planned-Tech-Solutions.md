@@ -1,5 +1,3 @@
-## Required Features & Planned Tech Solutions
-
 | Feature | Description | Planned Tech Solution | Alternative Options | Notes |
 |---------|-------------|--------------------|-------------------|-------|
 | **Context-aware email composition** | Generates email content based on type and recipient | LangChain + OpenAI API (Node.js backend) | GPT-4 API directly; Hugging Face Transformers | LangChain allows chaining prompts for context management and structured outputs |
