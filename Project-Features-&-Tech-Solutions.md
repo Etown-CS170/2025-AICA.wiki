@@ -1,19 +1,3 @@
-# Project Wiki: AICA – AI Communication Assistant
-
-## Project Description
-AICA is a generative AI chatbot designed to assist students, club leaders, and young professionals in writing, editing, and refining emails. It focuses on context-aware phrasing, tone adjustment, and structural suggestions to create clear, professional, and audience-appropriate emails.  
-
-**Target Users:**  
-- Students emailing professors, advisors, or classmates  
-- Club leaders communicating with members, faculty, or external organizations  
-- Students contacting coaches, athletic trainers, or healthcare professionals  
-- Young professionals reaching out for internships, networking, or outreach  
-
-**Motivation:**  
-While tools like Grammarly focus on grammar, AICA focuses on context, audience, tone, and style. It helps users efficiently craft emails that are professional, clear, and appropriate for each situation.  
-
----
-
 ## Required Features & Planned Tech Solutions
 
 | Feature | Description | Planned Tech Solution | Alternative Options | Notes |
