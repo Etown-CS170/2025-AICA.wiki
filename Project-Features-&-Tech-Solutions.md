@@ -45,3 +45,22 @@
 - Audience type dropdown guides context-aware suggestions  
 - Templates simplify repetitive tasks  
 - Modular design allows easy swapping of AI models or UI components
+
+<h2>📝 Development Guidelines</h2>
+<ol>
+<li><strong>Backend Development</strong>: Add new routes in <code>/routes</code>, controllers in <code>/controllers</code>, and business logic in <code>/services</code></li>
+<li><strong>Frontend Development</strong>: Create components in <code>/app</code>, define models in <code>/models</code>, and services in <code>/services</code></li>
+<li><strong>Type Safety</strong>: Always define TypeScript interfaces for data models</li>
+<li><strong>Environment Variables</strong>: Never commit <code>.env</code> files - use <code>.env.example</code> for documentation</li>
+<li><strong>Code Style</strong>: Follow <code>.editorconfig</code> rules for consistent formatting</li>
+</ol>
+<hr>
+<h2>🔒 Security Notes</h2>
+<ul>
+<li>Backend <code>.env</code> file contains sensitive credentials - never commit to version control</li>
+<li>Frontend environment files may contain API endpoints - ensure production values are secure</li>
+<li>Email processing should validate and sanitize all inputs</li>
+<li>API keys for LangChain and other services should be stored in environment variables</li>
+</ul>
+<hr>
+<p><em>Last Updated: November 2025</em></p></body></html>
