@@ -4,37 +4,53 @@
 │
 ├── backend/
 │   │
+│   ├── node_modules/
+│   │
 │   ├── src/
 │   │   │
 │   │   ├── config/
+│   │   │   └── database.config.ts
 │   │   │   └── langchain.config.ts
 │   │   │
 │   │   ├── controllers/
 │   │   │   └── email.controller.ts
+│   │   │   └── preferences.controller.ts
 │   │   │
 │   │   ├── middleware/
 │   │   │   └── auth.middleware.ts
 │   │   │
+│   │   ├── models/
+│   │   │   └── user-preferences.model.ts
+│   │   │
 │   │   ├── routes/
 │   │   │   └── email.routes.ts
+│   │   │   └── preferences.routes.ts
 │   │   │
 │   │   ├── services/
 │   │   │   └── email.service.ts
+│   │   │   └── user-preferences.service.ts
 │   │   │
 │   │   └── server.ts
 │   │
 │   ├── .env
+│   ├── package-lock.json
 │   ├── package.json
 │   └── tsconfig.json
 │
 ├── frontend/
+│   │
+│   ├── .angular/
 │   │
 │   ├── .vscode/
 │   │   ├── extensions.json
 │   │   ├── launch.json
 │   │   └── tasks.json
 │   │
+│   ├── node_modules/
+│   │
 │   ├── public/
+│   │   ├── aica_complex-nobg.png
+│   │   ├── aica_login.png
 │   │
 │   ├── src/
 │   │   │
@@ -45,6 +61,8 @@
 │   │   │   │
 │   │   │   ├── services/
 │   │   │   │   └── email.service.ts
+│   │   │   │   └── preferences.service.ts
+│   │   │   │   └── theme.service.ts
 │   │   │   │
 │   │   │   ├── app.component.css
 │   │   │   ├── app.component.html
@@ -60,13 +78,19 @@
 │   ├── .editorconfig
 │   ├── .gitignore
 │   ├── angular.json
+│   ├── package-lock.json
 │   ├── package.json
+│   ├── README.md
 │   ├── tailwind.config.js
 │   ├── tsconfig.app.json
 │   ├── tsconfig.json
 │   └── tsconfig.spec.json
 │
+├── node_modules/
+│
 ├── .gitignore
+├── LICENSE
+├── package-lock.json
 ├── package.json
 └── README.md
 ```
