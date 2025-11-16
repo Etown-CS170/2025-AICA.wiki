@@ -1,5 +1,3 @@
-## Tech Stack
-
 ### **Core Framework**
 - ![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white) – Frontend framework
 - ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white) – Backend framework
