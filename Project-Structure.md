@@ -1,5 +1,3 @@
-# Directory Overview
-
 ## Backend
 
 Node.js/Express backend API with TypeScript, LangChain, and OpenAI integration for AI-powered email generation.
