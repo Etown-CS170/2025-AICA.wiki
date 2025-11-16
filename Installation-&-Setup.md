@@ -9,6 +9,7 @@ This guide will help you get AICA (AI Communication Assistant) running on your l
 Make sure you have the following installed:
 - [Node.js](https://nodejs.org/) (v18 or higher recommended)  
 - [npm](https://www.npmjs.com/) (comes with Node.js)  
+- [MongoDB](https://www.mongodb.com/try/download/community) (local installation) or [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) (cloud database)
 
 You will also need accounts for:
 - [Auth0](https://auth0.com/) (for authentication)
@@ -16,6 +17,7 @@ You will also need accounts for:
 
 Optional but recommended:
 - A code editor such as [VS Code](https://code.visualstudio.com/)  
+- [MongoDB Compass](https://www.mongodb.com/products/compass) (GUI for MongoDB)
 
 ---
 
@@ -23,35 +25,74 @@ Optional but recommended:
 
 Open your terminal and clone the project:
 ```bash
-git clone https://github.com/<your-username>/aica.git
+git clone https://github.com/Etown-CS170/2025-AICA.git
 ```
 
 Navigate into the project folder:
 ```bash
-cd aica
+cd 2025-AICA
 ```
 
 ---
 
 ## Step 2: Install Dependencies
 
-### Backend Dependencies
-Navigate to the backend folder and install packages:
+### Option 1: Install All Dependencies at Once (Recommended)
+From the root directory:
+```bash
+npm run install:all
+```
+
+### Option 2: Install Manually
+
+**Backend Dependencies:**
 ```bash
 cd backend
 npm install
 ```
 
-### Frontend Dependencies
-Navigate to the frontend folder and install packages:
+**Frontend Dependencies:**
 ```bash
 cd ../frontend
 npm install
 ```
 
+**Root Dependencies:**
+```bash
+cd ..
+npm install
+```
+
 ---
 
-## Step 3: Configure Auth0
+## Step 3: Set Up MongoDB
+
+### Option A: Local MongoDB Installation
+
+1. Install [MongoDB Community Server](https://www.mongodb.com/try/download/community)
+2. Start MongoDB:
+   ```bash
+   # macOS/Linux
+   sudo systemctl start mongod
+   
+   # Or use MongoDB Compass to start the server
+   ```
+3. Your MongoDB URI will be: `mongodb://localhost:27017/aica`
+
+### Option B: MongoDB Atlas (Cloud)
+
+1. Create a free account at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
+2. Create a new cluster
+3. Click "Connect" and choose "Connect your application"
+4. Copy your connection string (it will look like):
+   ```
+   mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/aica?retryWrites=true&w=majority
+   ```
+5. Replace `<username>` and `<password>` with your database credentials
+
+---
+
+## Step 4: Configure Auth0
 
 1. Create an account at [Auth0](https://auth0.com/)
 2. Create a new **Single Page Application** in your Auth0 Dashboard
@@ -61,11 +102,12 @@ npm install
    - **Allowed Web Origins**: `http://localhost:4200`
 4. Create a new **API** in your Auth0 Dashboard:
    - **Identifier**: `https://aica-backend-api`
-   - Note your **Domain** and **Client ID**
+   - **Signing Algorithm**: RS256
+5. Note your **Domain** and **Client ID** from the application settings
 
 ---
 
-## Step 4: Configure Environment Variables
+## Step 5: Configure Environment Variables
 
 ### Backend Configuration
 
@@ -88,9 +130,17 @@ AUTH0_AUDIENCE=https://aica-backend-api
 
 # OpenAI Configuration
 OPENAI_API_KEY=sk-your-openai-api-key-here
+
+# MongoDB Configuration
+MONGODB_URI=mongodb://localhost:27017/aica
+# Or for MongoDB Atlas:
+# MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/aica?retryWrites=true&w=majority
 ```
 
-**Important**: Replace `your-auth0-domain` with your actual Auth0 domain and `sk-your-openai-api-key-here` with your OpenAI API key from the [OpenAI Dashboard](https://platform.openai.com/api-keys).
+**Important**: 
+- Replace `your-auth0-domain` with your actual Auth0 domain
+- Replace `sk-your-openai-api-key-here` with your OpenAI API key from the [OpenAI Dashboard](https://platform.openai.com/api-keys)
+- Update `MONGODB_URI` with your MongoDB connection string
 
 ### Frontend Configuration
 
@@ -116,9 +166,19 @@ export const environment = {
 
 ---
 
-## Step 5: Start the Backend Server
+## Step 6: Start the Application
 
-In the `backend` folder, start the server:
+### Option 1: Start Both Servers Simultaneously (Recommended)
+From the root directory:
+```bash
+npm run dev
+```
+
+This will start both the backend and frontend servers concurrently.
+
+### Option 2: Start Servers Individually
+
+**Terminal 1 - Backend Server:**
 ```bash
 cd backend
 npm run dev
@@ -126,28 +186,18 @@ npm run dev
 
 You should see:
 ```
+✅ MongoDB connected successfully
 🚀 AICA Backend Server running on port 3000
 📧 Environment: development
 ```
 
-**Keep this terminal running** - your backend API is now active at `http://localhost:3000`.
-
----
-
-## Step 6: Start the Frontend Application
-
-In a **new terminal window**, navigate to the `frontend` folder and start the Angular development server:
+**Terminal 2 - Frontend Application:**
 ```bash
 cd frontend
-ng serve
-```
-
-Or alternatively:
-```bash
 npm start
 ```
 
-By default, the app should be accessible at **http://localhost:4200** in your browser.
+The app will be accessible at **http://localhost:4200** in your browser.
 
 ---
 
@@ -159,123 +209,98 @@ By default, the app should be accessible at **http://localhost:4200** in your br
 4. Once authenticated, you can:
    - Select a tone (Professional, Friendly, Formal, Persuasive) or create a custom tone
    - Select an audience (Professor, Student, Coach, Professional) or specify a custom audience
-   - Use quick templates or describe your email needs
-   - Generate professional emails powered by OpenAI's GPT-4
+   - Choose from quick templates or describe your email needs
+   - Add custom email signatures
+   - Generate professional emails powered by OpenAI GPT-4o-mini
+   - Save generated emails to your library
+   - Manage all preferences in the Settings modal
 
 ---
 
-## Project Structure
-```
-aica/
-├── backend/
-│   ├── src/
-│   │   ├── config/          # LangChain and OpenAI configuration
-│   │   ├── controllers/     # Request handlers
-│   │   ├── middleware/      # Auth0 JWT validation
-│   │   ├── routes/          # API routes
-│   │   ├── services/        # Business logic
-│   │   └── server.ts        # Express server setup
-│   ├── package.json
-│   └── .env                 # Backend environment variables
-├── frontend/
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── models/      # TypeScript interfaces
-│   │   │   ├── services/    # HTTP services
-│   │   │   └── app.component.* # Main component
-│   │   ├── environments/    # Environment configuration
-│   │   └── index.html
-│   └── package.json
-└── README.md
-```
-
----
-
----
-
-## Troubleshooting
+## Troubleshooting & Support
 
 ### Common Issues
 
-- **Backend not starting**: Ensure all environment variables in `.env` are set correctly
-- **Authentication issues**: Verify your Auth0 domain, client ID, and audience are correct
-- **CORS errors**: Make sure `CORS_ORIGIN` in backend `.env` matches your frontend URL (`http://localhost:4200`)
-- **OpenAI API errors**: Check that your API key is valid and has sufficient credits
-- **Port conflicts**: 
-  - If port 3000 is in use, change `PORT` in backend `.env`
-  - If port 4200 is in use, Angular will prompt you to use a different port
-- **TypeScript compilation errors**: Run `npm run build` in the backend to check for type errors
-- **Module not found errors**: Delete `node_modules` and run `npm install` again in the affected directory
+| Issue | Solution |
+|-------|----------|
+| **Backend not starting** | • Ensure all environment variables in `.env` are set correctly<br>• Check MongoDB is running and connection string is correct<br>• Verify OpenAI API key is valid |
+| **MongoDB connection errors** | • **Local**: Ensure MongoDB service is running (`sudo systemctl status mongod`)<br>• **Atlas**: Check your IP is whitelisted and credentials are correct<br>• Test connection using MongoDB Compass |
+| **Authentication issues** | • Verify Auth0 domain, client ID, and audience are correct<br>• Check callback URLs are configured in Auth0 dashboard<br>• Clear browser cache and localStorage |
+| **CORS errors** | • Ensure `CORS_ORIGIN` in backend `.env` matches frontend URL (`http://localhost:4200`)<br>• Restart backend after changing `.env` file |
+| **OpenAI API errors** | • Check API key is valid and has sufficient credits<br>• Visit [OpenAI Usage Dashboard](https://platform.openai.com/usage) |
+| **Port conflicts** | • **Backend (3000)**: Change `PORT` in backend `.env`<br>• **Frontend (4200)**: Angular will prompt for different port |
+| **TypeScript errors** | • Run `npm run build` in backend to check for type errors<br>• Ensure TypeScript version matches `package.json` |
+| **Module not found** | • Delete `node_modules` folders<br>• Run `npm run install:all` from root directory |
+| **Preferences not saving** | • Check MongoDB connection is established (look for "✅ MongoDB connected successfully")<br>• Verify user is authenticated (JWT token is valid)<br>• Check browser console for error messages |
 
----
+### Debugging Checklist
 
-## 📝 Development Guidelines
+If you encounter issues:
 
-### Backend Development
-- Add new routes in `/backend/src/routes`
-- Create controllers in `/backend/src/controllers`
-- Implement business logic in `/backend/src/services`
-- Configure integrations in `/backend/src/config`
-
-### Frontend Development
-- Create components in `/frontend/src/app`
-- Define models in `/frontend/src/app/models`
-- Add services in `/frontend/src/app/services`
-- Update environment configs in `/frontend/src/environments`
-
-### Best Practices
-- **Type Safety**: Always define TypeScript interfaces for data models
-- **Environment Variables**: Never commit `.env` files - use `.env.example` for documentation
-- **Code Style**: Follow `.editorconfig` rules for consistent formatting
-- **Git Workflow**: Keep `.gitignore` updated to exclude sensitive files and build artifacts
-
----
-
-## 🔒 Security Notes
-
-**CRITICAL**: Protect sensitive credentials and API keys
-
-- **Backend `.env` file** contains sensitive credentials (OpenAI API key, Auth0 secrets) - **NEVER commit to version control**
-- **Frontend environment files** may contain API endpoints - ensure production values are secure
-- **API Keys**: All service API keys (OpenAI, Auth0) must be stored in environment variables only
-- **Input Validation**: Email processing should validate and sanitize all user inputs
-- **JWT Tokens**: Handled securely via Auth0 - tokens are stored in browser localStorage
-- **CORS Configuration**: Only allow trusted origins in production
+1. **Check Console Logs** - Review backend terminal and browser console for error messages
+2. **Verify Configuration** - Ensure all environment variables match the required format
+3. **Check Versions** - Verify Node.js v18+ is installed (`node --version`)
+4. **Database Connection** - Confirm MongoDB is running and accessible
+5. **Clean Install** - Clear and reinstall dependencies:
+   ```bash
+   npm run install:all
+   ```
+6. **Port Check** - Ensure servers run on correct ports (backend: 3000, frontend: 4200)
+7. **Auth0 Setup** - Double-check Auth0 configuration including callback URLs and API audience
 
 ---
 
 ## Available Scripts
 
 ### Backend
-- `npm run dev` - Start backend in development mode with hot reload
-- `npm run build` - Compile TypeScript to JavaScript
-- `npm start` - Start production server
+```bash
+npm run dev     # Start backend with hot reload (nodemon)
+npm run build   # Compile TypeScript to JavaScript
+npm start       # Start production server (requires build first)
+```
 
 ### Frontend
-- `ng serve` or `npm start` - Start development server
-- `ng build` - Build for production
-- `ng test` - Run unit tests
+```bash
+npm start       # Start development server with hot reload
+ng serve        # Alternative to npm start
+ng build        # Build for production
+ng test         # Run unit tests with Karma
+```
 
 ### Root (Monorepo)
-- `npm run dev` - Start both backend and frontend concurrently
-- `npm run dev:backend` - Start only the backend server
-- `npm run dev:frontend` - Start only the frontend server
-- `npm run install:all` - Install dependencies for root, backend, and frontend
+```bash
+npm run dev              # Start both servers concurrently ✨ Recommended
+npm run dev:backend      # Start only backend server
+npm run dev:frontend     # Start only frontend server
+npm run install:all      # Install all dependencies (root, backend, frontend)
+```
 
 ---
 
-## Need Help?
+## Database Management
 
-If you encounter any issues not covered in this guide, please:
+### View Your Data
 
-1. Check the console logs in both backend and frontend terminals for specific error messages
-2. Verify all environment variables are correctly set and match the required format
-3. Ensure you're using compatible Node.js version (v18+)
-4. Try clearing `node_modules` and reinstalling: `npm run install:all`
-5. Check that both servers are running on the correct ports (backend: 3000, frontend: 4200)
-6. Open an issue on the [GitHub repository](https://github.com/Etown-CS170/2025-AICA/issues) with:
-   - Detailed error messages
-   - Steps to reproduce the issue
-   - Your environment (OS, Node version, npm version)
+**Using MongoDB Compass:**
+1. Open MongoDB Compass
+2. Connect to `mongodb://localhost:27017` (or your Atlas URI)
+3. Select the `aica` database
+4. Browse the `userpreferences` collection
 
----
+**Using MongoDB Shell:**
+```bash
+mongosh
+use aica
+db.userpreferences.find().pretty()
+```
+
+### Reset User Preferences
+
+**Via MongoDB Shell:**
+```javascript
+use aica
+db.userpreferences.deleteMany({})  // Clear all user preferences
+```
+
+**Via Application:**
+- Use the "Reset to Defaults" button in Settings modal (preserves authentication)
