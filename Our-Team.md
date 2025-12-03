@@ -7,7 +7,7 @@ Our team is dedicated to building an intuitive, AI-powered platform that helps p
 
 ### Matthew Smith
 
-<img align="right" src="https://media.licdn.com/dms/image/v2/D4E03AQGmRxVez1EMWg/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1728271417605?e=1764201600&v=beta&t=tcyrazQq6dI6fuC-aVfGRhwZ9NFFCXI8gBIgmxUUI0c" alt="Matthew Smith" width="270" style="border-radius: 10px; margin-left: 20px;">
+<img align="right" src="https://github.com/MSmit99/MSmit99.github.io/blob/main/global-media/smithm.jpeg" alt="Matthew Smith" width="270" style="border-radius: 10px; margin-left: 20px;">
 
 **Full-Stack Developer**
 
