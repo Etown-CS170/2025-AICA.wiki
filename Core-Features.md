@@ -167,6 +167,50 @@ Store and manage your generated emails in a personal library:
 
 ---
 
+## 📧 Microsoft Outlook Integration
+
+### Send Emails Directly Through Outlook
+
+Connect your Microsoft Outlook account to send AI-generated emails directly without leaving AICA:
+
+**Connection Features:**
+- **One-Click OAuth** – Secure Microsoft authentication
+- **Connection Status** – Real-time display of connected account
+- **Persistent Tokens** – Stay connected across sessions with automatic token refresh
+- **Easy Disconnect** – Remove Outlook connection anytime in Settings
+
+**Sending Capabilities:**
+- **Send Email** – Deliver AI-generated emails directly through your Outlook account
+- **Create Draft** – Save emails as drafts in Outlook for later review
+- **Multiple Recipients** – Support for To, CC, and BCC fields
+- **Email Validation** – Automatic validation of recipient email addresses
+- **Pre-filled Content** – Subject and body auto-populated from AI-generated emails
+- **Edit Before Sending** – Review and modify emails before sending
+
+**Outlook Integration Flow:**
+1. Click "Connect Outlook" in Settings modal
+2. Authenticate with Microsoft OAuth
+3. Grant AICA permissions (Mail.Send, Mail.Read, User.Read)
+4. Generate email with AICA's AI
+5. Click "Send via Outlook" button
+6. Review recipients and content
+7. Send immediately or save as draft
+
+**Security & Privacy:**
+- OAuth 2.0 secure authentication
+- Tokens stored encrypted in MongoDB
+- Automatic token refresh (no re-authentication needed)
+- Tokens tied to your Auth0 user account
+- Revoke access anytime via Settings
+
+**Microsoft Graph API Integration:**
+- Access Outlook inbox messages
+- Send emails via Microsoft Graph
+- Create and manage drafts
+- Full compatibility with Microsoft 365 and Outlook.com accounts
+
+---
+
 ## 🎨 Theme Customization
 
 ### Light & Dark Mode
@@ -199,6 +243,7 @@ Manage all your customizations in one place via the Settings modal:
 - **Templates** – View, add, edit, delete (max 8)
 - **Email Library** – View, edit, delete, favorite (max 8)
 - **Signatures** – View, add, edit, delete, set default (max 8)
+- **Outlook Integration** – Connect/disconnect Microsoft Outlook account
 - **Reset to Defaults** – Restore factory settings
 
 **Settings Features:**
@@ -223,10 +268,12 @@ Manage all your customizations in one place via the Settings modal:
   - Full email content with formatting
 - Copy to clipboard with one click
 - Save to library option (requires authentication)
+- Send via Outlook option (if connected)
 
 **Export Options:**
 - **Copy to Clipboard** – One-click copy of entire email
 - **Save to Library** – Store for future reference
+- **Send via Outlook** – Deliver directly through your Outlook account
 - Success notifications for all actions
 
 ---
@@ -256,6 +303,7 @@ Manage all your customizations in one place via the Settings modal:
 - Required field indicators
 - Character limits for custom inputs
 - Duplicate prevention for custom items
+- Email address validation for Outlook recipients
 
 **Feedback:**
 - Loading indicators during AI generation
@@ -263,6 +311,7 @@ Manage all your customizations in one place via the Settings modal:
 - Error messages with clear explanations
 - Auto-dismiss notifications (3 seconds)
 - Disabled states during processing
+- Outlook connection status updates
 
 ---
 
@@ -275,6 +324,7 @@ Manage all your customizations in one place via the Settings modal:
 - Automatic creation of default preferences on first login
 - Real-time synchronization across devices
 - Secure API communication with JWT tokens
+- Outlook OAuth tokens stored encrypted
 
 **Privacy Features:**
 - User data isolated by Auth0 user ID
@@ -282,6 +332,7 @@ Manage all your customizations in one place via the Settings modal:
 - Secure MongoDB connection (local or Atlas)
 - Environment variables for sensitive credentials
 - No email content stored without explicit user action
+- Outlook tokens refreshed automatically without re-authentication
 
 ---
 
@@ -292,6 +343,7 @@ Manage all your customizations in one place via the Settings modal:
 - ✅ **Complete Customization** – Tones, audiences, templates, signatures all customizable
 - ✅ **Cloud Persistence** – MongoDB storage keeps preferences across sessions
 - ✅ **Secure Authentication** – Auth0 with multiple OAuth providers
+- ✅ **Microsoft Outlook Integration** – Send emails directly through your Outlook account
 - ✅ **User-Friendly Interface** – Modern Angular UI with Tailwind CSS
 - ✅ **Dark Mode** – Comfortable viewing in any lighting
 - ✅ **Email Library** – Save and organize your best emails
