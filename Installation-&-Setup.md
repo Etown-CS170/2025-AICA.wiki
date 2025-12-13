@@ -14,6 +14,7 @@ Make sure you have the following installed:
 You will also need accounts for:
 - [Auth0](https://auth0.com/) (for authentication)
 - [OpenAI](https://platform.openai.com/) (for AI-powered email generation)
+- [Microsoft Azure](https://portal.azure.com/) (for Outlook integration - optional)
 
 Optional but recommended:
 - A code editor such as [VS Code](https://code.visualstudio.com/)  
@@ -71,12 +72,12 @@ npm install
 
 1. Install [MongoDB Community Server](https://www.mongodb.com/try/download/community)
 2. Start MongoDB:
-   ```bash
+```bash
    # macOS/Linux
    sudo systemctl start mongod
    
    # Or use MongoDB Compass to start the server
-   ```
+```
 3. Your MongoDB URI will be: `mongodb://localhost:27017/aica`
 
 ### Option B: MongoDB Atlas (Cloud)
@@ -85,9 +86,9 @@ npm install
 2. Create a new cluster
 3. Click "Connect" and choose "Connect your application"
 4. Copy your connection string (it will look like):
-   ```
+```
    mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/aica?retryWrites=true&w=majority
-   ```
+```
 5. Replace `<username>` and `<password>` with your database credentials
 
 ---
@@ -107,7 +108,35 @@ npm install
 
 ---
 
-## Step 5: Configure Environment Variables
+## Step 5: Configure Microsoft Outlook Integration (Optional)
+
+If you want to enable Outlook email sending capabilities:
+
+1. Go to the [Azure Portal](https://portal.azure.com/)
+2. Navigate to **Azure Active Directory** → **App registrations** → **New registration**
+3. Configure your app:
+   - **Name**: AICA Outlook Integration
+   - **Supported account types**: Accounts in any organizational directory and personal Microsoft accounts
+   - **Redirect URI**: 
+     - Platform: **Single-page application (SPA)**
+     - URI: `http://localhost:4200/outlook/callback`
+4. After registration, note your **Application (client) ID**
+5. Go to **Certificates & secrets** → **New client secret**:
+   - Description: AICA Backend Secret
+   - Expiration: Choose appropriate duration
+   - **Copy the secret value immediately** (it won't be shown again)
+6. Go to **API permissions** → **Add a permission** → **Microsoft Graph**:
+   - Add **Delegated permissions**:
+     - `Mail.Send`
+     - `Mail.Read`
+     - `User.Read`
+     - `offline_access`
+   - Click **Grant admin consent** (if you have admin rights)
+7. Note your **Directory (tenant) ID** from the Overview page
+
+---
+
+## Step 6: Configure Environment Variables
 
 ### Backend Configuration
 
@@ -135,12 +164,19 @@ OPENAI_API_KEY=sk-your-openai-api-key-here
 MONGODB_URI=mongodb://localhost:27017/aica
 # Or for MongoDB Atlas:
 # MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/aica?retryWrites=true&w=majority
+
+# Microsoft Outlook Configuration (Optional)
+MICROSOFT_CLIENT_ID=your-microsoft-client-id
+MICROSOFT_CLIENT_SECRET=your-microsoft-client-secret
+MICROSOFT_REDIRECT_URI=http://localhost:4200/outlook/callback
 ```
 
 **Important**: 
 - Replace `your-auth0-domain` with your actual Auth0 domain
 - Replace `sk-your-openai-api-key-here` with your OpenAI API key from the [OpenAI Dashboard](https://platform.openai.com/api-keys)
 - Update `MONGODB_URI` with your MongoDB connection string
+- Replace `your-microsoft-client-id` with your Azure Application (client) ID
+- Replace `your-microsoft-client-secret` with your Azure client secret value
 
 ### Frontend Configuration
 
@@ -158,15 +194,22 @@ export const environment = {
     },
     cacheLocation: 'localstorage' as const,
     useRefreshTokens: true
+  },
+  microsoft: {
+    clientId: 'your-microsoft-client-id',
+    redirectUri: 'http://localhost:4200/outlook/callback',
+    tenantId: 'common'
   }
 };
 ```
 
-**Important**: Replace `your-auth0-domain` and `your-auth0-client-id` with your actual Auth0 credentials.
+**Important**: 
+- Replace `your-auth0-domain` and `your-auth0-client-id` with your actual Auth0 credentials
+- Replace `your-microsoft-client-id` with your Azure Application (client) ID
 
 ---
 
-## Step 6: Start the Application
+## Step 7: Start the Application
 
 ### Option 1: Start Both Servers Simultaneously (Recommended)
 From the root directory:
@@ -201,7 +244,7 @@ The app will be accessible at **http://localhost:4200** in your browser.
 
 ---
 
-## Step 7: Test the Application
+## Step 8: Test the Application
 
 1. Open your browser and navigate to **http://localhost:4200**
 2. Click **Sign In** to authenticate with Auth0
@@ -213,6 +256,7 @@ The app will be accessible at **http://localhost:4200** in your browser.
    - Add custom email signatures
    - Generate professional emails powered by OpenAI GPT-4o-mini
    - Save generated emails to your library
+   - **Connect Outlook** (if configured) to send emails directly through your Outlook account
    - Manage all preferences in the Settings modal
 
 ---
@@ -228,6 +272,8 @@ The app will be accessible at **http://localhost:4200** in your browser.
 | **Authentication issues** | • Verify Auth0 domain, client ID, and audience are correct<br>• Check callback URLs are configured in Auth0 dashboard<br>• Clear browser cache and localStorage |
 | **CORS errors** | • Ensure `CORS_ORIGIN` in backend `.env` matches frontend URL (`http://localhost:4200`)<br>• Restart backend after changing `.env` file |
 | **OpenAI API errors** | • Check API key is valid and has sufficient credits<br>• Visit [OpenAI Usage Dashboard](https://platform.openai.com/usage) |
+| **Outlook connection fails** | • Verify Microsoft credentials are correct in both backend `.env` and frontend `environment.ts`<br>• Ensure redirect URI matches exactly in Azure app registration<br>• Check that required API permissions are granted in Azure<br>• Clear browser cache and try reconnecting |
+| **Outlook callback errors** | • Verify redirect URI is `http://localhost:4200/outlook/callback` in both Azure and frontend config<br>• Check browser console for specific error messages<br>• Ensure Angular routing is configured correctly |
 | **Port conflicts** | • **Backend (3000)**: Change `PORT` in backend `.env`<br>• **Frontend (4200)**: Angular will prompt for different port |
 | **TypeScript errors** | • Run `npm run build` in backend to check for type errors<br>• Ensure TypeScript version matches `package.json` |
 | **Module not found** | • Delete `node_modules` folders<br>• Run `npm run install:all` from root directory |
@@ -242,11 +288,12 @@ If you encounter issues:
 3. **Check Versions** - Verify Node.js v18+ is installed (`node --version`)
 4. **Database Connection** - Confirm MongoDB is running and accessible
 5. **Clean Install** - Clear and reinstall dependencies:
-   ```bash
+```bash
    npm run install:all
-   ```
+```
 6. **Port Check** - Ensure servers run on correct ports (backend: 3000, frontend: 4200)
 7. **Auth0 Setup** - Double-check Auth0 configuration including callback URLs and API audience
+8. **Microsoft Setup** - Verify Azure app registration, client ID, client secret, and redirect URI
 
 ---
 
@@ -285,13 +332,14 @@ npm run install:all      # Install all dependencies (root, backend, frontend)
 1. Open MongoDB Compass
 2. Connect to `mongodb://localhost:27017` (or your Atlas URI)
 3. Select the `aica` database
-4. Browse the `userpreferences` collection
+4. Browse the `userpreferences` and `outlooktokens` collections
 
 **Using MongoDB Shell:**
 ```bash
 mongosh
 use aica
 db.userpreferences.find().pretty()
+db.outlooktokens.find().pretty()
 ```
 
 ### Reset User Preferences
@@ -300,7 +348,9 @@ db.userpreferences.find().pretty()
 ```javascript
 use aica
 db.userpreferences.deleteMany({})  // Clear all user preferences
+db.outlooktokens.deleteMany({})    // Clear all Outlook connections
 ```
 
 **Via Application:**
 - Use the "Reset to Defaults" button in Settings modal (preserves authentication)
+- Use the "Disconnect" button in Outlook Integration section to remove Outlook connection
